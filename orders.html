@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Your Orders - E-commerce Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">E-commerce Store</div>
+    <input type="text" placeholder="Search products..." disabled>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="orders.html">Orders</a>
+      <a href="cart.html">Cart</a>
+      <a href="login.html">Login</a>
+    </div>
+  </header>
+
+  <main style="padding: 20px;">
+    <h2>Your Orders</h2>
+    <div id="orders-container" class="product-list"></div>
+  </main>
+
+  <script>
+    const orders = JSON.parse(localStorage.getItem("orders")) || [];
+    const container = document.getElementById("orders-container");
+
+    if (orders.length === 0) {
+      container.innerHTML = "<p>You have no previous orders.</p>";
+    } else {
+      orders.forEach((order, index) => {
+        const card = document.createElement("div");
+        card.className = "product-card";
+        card.innerHTML = `
+          <img src="https://via.placeholder.com/150" alt="Product Image">
+          <h3>${order.name}</h3>
+          <p>Price: ₹${order.price}</p>
+          <p><strong>Order #${index + 1}</strong></p>
+        `;
+        container.appendChild(card);
+      });
+    }
+  </script>
+</body>
+</html>

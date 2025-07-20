@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>E-commerce Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">E-commerce Store</div>
+    <input type="text" id="searchInput" placeholder="Search products...">
+   <div class="nav-links">
+  <a href="index.html">Home</a>
+  <a href="orders.html">Orders</a>
+  <a href="cart.html">Cart</a>
+  <a href="login.html">Login</a>
+</div>
+
+  </header>
+<div class="carousel">
+  <div class="carousel-track">
+    <div class="slide">
+      <img src="https://images-eu.ssl-images-amazon.com/images/G/31/IMG24/Smart_Watches/PD_25/MED_hero_PC._CB788843578_.png" alt="">
+      <div class="caption">Smart Watches Sale</div>
+    </div>
+    <div class="slide">
+      <img src="https://images-eu.ssl-images-amazon.com/images/G/31/img23/Beauty/GW/yesbank/Shampoos__conditioners_pc._CB796616147_.png" alt="">
+      <div class="caption">Beauty & Personal Care</div>
+    </div>
+    <div class="slide">
+      <img src="https://images-eu.ssl-images-amazon.com/images/G/31/sthaneka/Alphonsa/desktop/Unrec/high-res_1._CB789029460_.jpg" alt="">
+      <div class="caption">Fashion Deals</div>
+    </div>
+    <div class="slide">
+      <img src="https://images-eu.ssl-images-amazon.com/images/G/31/img21/MA2025/GW/BAU/Unrec/PC/934044815._CB551384116_.jpg" alt="">
+      <div class="caption">Top Brands for Men</div>
+    </div>
+    <div class="slide">
+      <img src="https://images-eu.ssl-images-amazon.com/images/G/31/img24/Media/BAU/PC_Hero_2x-toys_1._CB582765723_.jpg" alt="">
+      <div class="caption">Toys under ₹499</div>
+    </div>
+  </div>
+
+  <button class="carousel-btn prev">&#10094;</button>
+  <button class="carousel-btn next">&#10095;</button>
+  <div class="dots-container">
+    <span class="dot active"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+  </div>
+</div>
+<nav class="category-menu">
+    <button onclick="filterCategory('All')">All</button>
+    <button onclick="filterCategory('Fashion')">Fashion</button>
+    <button onclick="filterCategory('Electronics')">Electronics</button>
+    <button onclick="filterCategory('Mobiles')">Mobiles</button>
+    <button onclick="filterCategory('Home')">Home & Kitchen</button>
+    <button onclick="filterCategory('Sale')">Today’s Sale</button>
+  </nav>
+
+
+
+
+
+  <main id="productList" class="product-list">
+    <!-- Products will be loaded by script.js -->
+  </main>
+  <script>
+  let currentSlide = 0;
+  const slideContainer = document.querySelector('.slides');
+  const totalSlides = slideContainer.children.length;
+
+  document.querySelector('.prev').addEventListener('click', () => {
+    currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+    updateCarousel();
+  });
+
+  document.querySelector('.next').addEventListener('click', () => {
+    currentSlide = (currentSlide + 1) % totalSlides;
+    updateCarousel();
+  });
+
+  function updateCarousel() {
+    slideContainer.style.transform = `translateX(-${currentSlide * 100}%)`;
+  }
+
+  // Auto-slide every 5s
+  setInterval(() => {
+    currentSlide = (currentSlide + 1) % totalSlides;
+    updateCarousel();
+  }, 5000);
+</script>
+<script>
+  const track = document.querySelector('.carousel-track');
+  const slides = document.querySelectorAll('.carousel-track img');
+  const prevBtn = document.querySelector('.prev');
+  const nextBtn = document.querySelector('.next');
+  let currentIndex = 0;
+
+  function updateSlide() {
+    const width = slides[0].clientWidth;
+    track.style.transform = `translateX(-${currentIndex * width}px)`;
+  }
+
+  nextBtn.addEventListener('click', () => {
+    currentIndex = (currentIndex + 1) % slides.length;
+    updateSlide();
+  });
+
+  prevBtn.addEventListener('click', () => {
+    currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+    updateSlide();
+  });
+
+  // Auto-slide every 5 seconds
+  setInterval(() => {
+    currentIndex = (currentIndex + 1) % slides.length;
+    updateSlide();
+  }, 5000);
+
+  // Resize listener for responsiveness
+  window.addEventListener('resize', updateSlide);
+</script>
+
+<script>
+  const track = document.querySelector('.carousel-track');
+  const slides = document.querySelectorAll('.slide');
+  const prevBtn = document.querySelector('.prev');
+  const nextBtn = document.querySelector('.next');
+  const dots = document.querySelectorAll('.dot');
+
+  let currentSlide = 0;
+  let slideInterval;
+
+  function updateCarousel() {
+    track.style.transform = `translateX(-${currentSlide * 100}%)`;
+    dots.forEach(dot => dot.classList.remove('active'));
+    dots[currentSlide].classList.add('active');
+  }
+
+  function nextSlide() {
+    currentSlide = (currentSlide + 1) % slides.length;
+    updateCarousel();
+  }
+
+  function prevSlide() {
+    currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+    updateCarousel();
+  }
+
+  nextBtn.addEventListener('click', () => {
+    nextSlide();
+    resetInterval();
+  });
+
+  prevBtn.addEventListener('click', () => {
+    prevSlide();
+    resetInterval();
+  });
+
+  dots.forEach((dot, index) => {
+    dot.addEventListener('click', () => {
+      currentSlide = index;
+      updateCarousel();
+      resetInterval();
+    });
+  });
+
+  function startInterval() {
+    slideInterval = setInterval(nextSlide, 5000);
+  }
+
+  function resetInterval() {
+    clearInterval(slideInterval);
+    startInterval();
+  }
+
+  // Touch support (swipe)
+  let startX = 0;
+
+  track.addEventListener('touchstart', e => startX = e.touches[0].clientX);
+  track.addEventListener('touchend', e => {
+    let endX = e.changedTouches[0].clientX;
+    if (startX - endX > 50) {
+      nextSlide();
+      resetInterval();
+    } else if (endX - startX > 50) {
+      prevSlide();
+      resetInterval();
+    }
+  });
+
+  // Initialize
+  updateCarousel();
+  startInterval();
+</script>
+
+
+
+
+  <script src="script.js"></script>
+  <footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-section">
+      <h4>About Us</h4>
+      <p>E-commerce Store is your one-stop shop for fashion, electronics, home, and more. Fast delivery & great deals!</p>
+    </div>
+
+    <div class="footer-section">
+      <h4>Customer Service</h4>
+      <ul>
+        <li><a href="#">Your Orders</a></li>
+        <li><a href="#">Returns & Refunds</a></li>
+        <li><a href="#">Shipping Info</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-section">
+      <h4>Contact</h4>
+      <p>Email: support@E-commerce Store.com</p>
+      <p>Phone: +91-9876543210</p>
+      <div class="social-icons">
+        <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook"></a>
+        <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733558.png" alt="Instagram"></a>
+        <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" alt="Twitter"></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 E-commerce Store. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
