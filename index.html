@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>E-commerce Store</title>
+  <title>Nexura</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="navbar">
-    <div class="logo">E-commerce Store</div>
+    <div class="logo">Nexura</div>
     <input type="text" id="searchInput" placeholder="Search products...">
    <div class="nav-links">
   <a href="index.html">Home</a>
@@ -67,64 +67,8 @@
   <main id="productList" class="product-list">
     <!-- Products will be loaded by script.js -->
   </main>
+
   <script>
-  let currentSlide = 0;
-  const slideContainer = document.querySelector('.slides');
-  const totalSlides = slideContainer.children.length;
-
-  document.querySelector('.prev').addEventListener('click', () => {
-    currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
-    updateCarousel();
-  });
-
-  document.querySelector('.next').addEventListener('click', () => {
-    currentSlide = (currentSlide + 1) % totalSlides;
-    updateCarousel();
-  });
-
-  function updateCarousel() {
-    slideContainer.style.transform = `translateX(-${currentSlide * 100}%)`;
-  }
-
-  // Auto-slide every 5s
-  setInterval(() => {
-    currentSlide = (currentSlide + 1) % totalSlides;
-    updateCarousel();
-  }, 5000);
-</script>
-<script>
-  const track = document.querySelector('.carousel-track');
-  const slides = document.querySelectorAll('.carousel-track img');
-  const prevBtn = document.querySelector('.prev');
-  const nextBtn = document.querySelector('.next');
-  let currentIndex = 0;
-
-  function updateSlide() {
-    const width = slides[0].clientWidth;
-    track.style.transform = `translateX(-${currentIndex * width}px)`;
-  }
-
-  nextBtn.addEventListener('click', () => {
-    currentIndex = (currentIndex + 1) % slides.length;
-    updateSlide();
-  });
-
-  prevBtn.addEventListener('click', () => {
-    currentIndex = (currentIndex - 1 + slides.length) % slides.length;
-    updateSlide();
-  });
-
-  // Auto-slide every 5 seconds
-  setInterval(() => {
-    currentIndex = (currentIndex + 1) % slides.length;
-    updateSlide();
-  }, 5000);
-
-  // Resize listener for responsiveness
-  window.addEventListener('resize', updateSlide);
-</script>
-
-<script>
   const track = document.querySelector('.carousel-track');
   const slides = document.querySelectorAll('.slide');
   const prevBtn = document.querySelector('.prev');
@@ -197,15 +141,13 @@
   startInterval();
 </script>
 
-
-
-
   <script src="script.js"></script>
   <footer class="site-footer">
   <div class="footer-container">
     <div class="footer-section">
       <h4>About Us</h4>
-      <p>E-commerce Store is your one-stop shop for fashion, electronics, home, and more. Fast delivery & great deals!</p>
+      <p>Nexura is your one-stop shop for fashion, electronics, home, and more. Fast delivery & great deals!</p>
+    
     </div>
 
     <div class="footer-section">
@@ -220,8 +162,8 @@
 
     <div class="footer-section">
       <h4>Contact</h4>
-      <p>Email: support@E-commerce Store.com</p>
-      <p>Phone: +91-9876543210</p>
+      <p>Email: support@Nexura.com</p>
+      <p>Phone: +91-9366283347</p>
       <div class="social-icons">
         <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook"></a>
         <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733558.png" alt="Instagram"></a>
@@ -230,7 +172,7 @@
     </div>
   </div>
   <div class="footer-bottom">
-    <p>&copy; 2025 E-commerce Store. All rights reserved.</p>
+    <p>&copy; 2025 Nexura. All rights reserved.</p>
   </div>
 </footer>
 
